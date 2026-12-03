@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My White Keys | Olorato</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background: #100d12;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    padding: 25px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    background: rgba(20,15,20,0.92);
+    box-shadow: 0 0 35px rgba(255,0,50,0.15);
+}
+
+h1 {
+    color: #ffb6c1;
+    font-size: 36px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #e8c6cc;
+    font-style: italic;
+    margin-bottom: 25px;
+}
+
+.piano {
+    width: 100%;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+}
+
+.message {
+    line-height: 1.9;
+    font-size: 17px;
+    color: #f5e9ec;
+    padding: 5px;
+}
+
+.highlight {
+    color: #ff9eae;
+    font-size: 21px;
+    font-style: italic;
+}
+
+button {
+    background: #a81936;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-size: 15px;
+    cursor: pointer;
+    margin: 15px 0;
+}
+
+button:hover {
+    background: #d12c50;
+}
+
+.footer {
+    margin-top: 25px;
+    color: #ffb6c1;
+    font-size: 18px;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #ff536b;
+    font-size: 22px;
+    animation: float 7s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+    20% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>My White Keys ❤️</h1>
+
+    <p class="subtitle">
+        A little melody for Olorato
+    </p>
+
+    <img
+        src="assets/piano-background.jpg"
+        class="piano"
+        alt="Red hearts on piano keys"
+    >
+
+    <div class="message">
+
+        <p>
+        Olorato, if my life were a piano,
+        you would be my white keys.
+        </p>
+
+        <p>
+        You bring softness, warmth and beautiful
+        melodies into my world. Every moment
+        with you feels like a melody I never
+        want to end.
+        </p>
+
+        <p>
+        And now that you're not beside me,
+        I realise just how much I miss you.
+        </p>
+
+        <p>
+        I miss your presence, your smile,
+        your laughter and the little things
+        that make you who you are.
+        </p>
+
+        <p>
+        If I could play one melody right now,
+        it would be the one that reminds me of you.
+        </p>
+
+        <p class="highlight">
+        You are my favourite part of life's
+        melody, Olorato.
+        </p>
+
+        <p class="highlight">
+        And I already miss you. ❤️
+        </p>
+
+    </div>
+
+    <button onclick="toggleMusic()" id="musicButton">
+        ♫ Play our song
+    </button>
+
+    <audio id="song" loop>
+        <source src="assets/background.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="footer">
+        Made with love, just for you. ❤️
+    </div>
+
+</div>
+
+<script>
+
+const song = document.getElementById("song");
+const button = document.getElementById("musicButton");
+
+function toggleMusic() {
+
+    if (song.paused) {
+
+        song.play().then(() => {
+            button.innerHTML = "❚❚ Pause our song";
+        }).catch(() => {
+            button.innerHTML = "♫ Try playing again";
+        });
+
+    } else {
+
+        song.pause();
+        button.innerHTML = "♫ Play our song";
+
+    }
+
+}
+
+// Floating hearts
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerHTML = "♥";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration =
+        (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 10000);
+
+}
+
+setInterval(createHeart, 700);
+
+</script>
+
+</body>
+</html>
